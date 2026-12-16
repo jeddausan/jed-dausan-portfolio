@@ -1,5 +1,5 @@
 export type ProjectCategory = 'Professional' | 'Personal' | 'Experimental' | 'Conceptual';
-export type ProjectStatus = 'In production' | 'In development' | 'Prototype' | 'Concept' | 'Completed';
+export type ProjectStatus = 'In production' | 'In development' | 'Beta testing' | 'Prototype' | 'Concept' | 'Completed';
 
 export interface Project {
   /** URL-safe id used in /projects/:slug */

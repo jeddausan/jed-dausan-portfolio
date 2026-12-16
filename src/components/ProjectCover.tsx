@@ -1,13 +1,12 @@
-import { Boxes, Clapperboard, Globe, QrCode, ScanBarcode, Utensils } from 'lucide-react';
+import { Baby, Boxes, Droplets, Globe, ScanBarcode } from 'lucide-react';
 import type { Project } from '../content/types';
 import { asset, cn } from '../lib/utils';
 
 const icons: Record<string, typeof Boxes> = {
-  'enterprise-management-system': QrCode,
   'ems-web-application': Globe,
+  krive: Baby,
+  refilo: Droplets,
   'pda-rack-location-management': ScanBarcode,
-  bumpbites: Utensils,
-  'ai-video-content-generator': Clapperboard,
 };
 
 /** Real screenshot if available, otherwise the project's abstract cover art with its icon. */

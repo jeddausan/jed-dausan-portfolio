@@ -29,7 +29,7 @@ export default function ProjectDetail() {
           <div className="absolute inset-0 -z-10">
             <ProjectCover project={project} large />
           </div>
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/25 to-black/30" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-black/30" />
           <div className="inner flex min-h-[inherit] flex-col">
             <PanelNav />
             <div className="mt-auto grid gap-6 pb-10 sm:pb-12 md:grid-cols-[1.4fr_1fr] md:items-end">
@@ -93,18 +93,23 @@ export default function ProjectDetail() {
           </aside>
         </div>
 
-        {project.images.length > 0 && (
-          <div className="inner mt-14 grid gap-3 sm:grid-cols-2">
-            {project.images.map((src, i) => (
-              <img
-                key={src}
-                src={asset(src)}
-                alt={`${project.title}, screenshot ${i + 1}`}
-                loading="lazy"
-                decoding="async"
-                className={i === 0 ? 'w-full rounded-[20px] sm:col-span-2' : 'w-full rounded-[20px]'}
-              />
-            ))}
+        {project.images.length > 1 && (
+          <div className="inner mt-16">
+            <h2 className="h3">Screens</h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {project.images.slice(1).map((src, i) => (
+                <img
+                  key={src}
+                  src={asset(src)}
+                  alt={`${project.title}, screen ${i + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                  width={1600}
+                  height={900}
+                  className="aspect-video w-full rounded-[20px] bg-dcard object-cover"
+                />
+              ))}
+            </div>
           </div>
         )}
 

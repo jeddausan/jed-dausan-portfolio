@@ -68,9 +68,9 @@ describe('home page', () => {
 
 describe('routing', () => {
   it('renders a project detail page', async () => {
-    renderAt('/projects/bumpbites');
-    expect(await screen.findByRole('heading', { level: 1, name: 'BumpBites' })).toBeInTheDocument();
-    expect(screen.getByText('Food safety guidance')).toBeInTheDocument();
+    renderAt('/projects/krive');
+    expect(await screen.findByRole('heading', { level: 1, name: 'KRIVÉ' })).toBeInTheDocument();
+    expect(screen.getByText('Contraction timer with 5-1-1 alert')).toBeInTheDocument();
   });
 
   it('shows the 404 page for unknown routes and unknown projects', async () => {
