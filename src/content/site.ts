@@ -33,7 +33,7 @@ export const photos = {
   aboutPanel: px(37694202), // orange-backlit keyboard with code
   aboutSide: px(6424589, 1200), // laptop with code
   projectsPanel: px(30341205), // warehouse aisle
-  emsWeb: px(943096, 1200), // code on a laptop
-  pda: px(7018662, 1200), // labelled bins on racking
+  emsWeb: px(577210, 1200), // laptop showing a web dashboard
+  pda: px(4483942, 1200), // handheld scanner in a warehouse
   refilo: px(37933299, 1200), // water gallons
 };
