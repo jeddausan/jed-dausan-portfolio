@@ -163,6 +163,7 @@ export function SectionBanner({
 }) {
   return (
     <Panel image={image} tint={tint} className="min-h-[19rem] sm:min-h-[22rem]">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-l from-black/60 via-black/15 to-transparent" />
       <div className="inner grid min-h-[inherit] items-end gap-6 py-9 sm:py-12 md:grid-cols-[1.25fr_1fr] md:gap-10">
         <div>
           <p className="text-[15px] font-semibold text-white/85">{kicker}</p>
