@@ -30,8 +30,8 @@ export const navLinks = [
 const px = (id: number, w = 1600) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 export const photos = {
   hero: px(4487364, 2000), // warehouse with orange racking
-  aboutPanel: px(37694202), // orange-backlit keyboard with code
-  aboutSide: px(6424589, 1200), // laptop with code
+  aboutPanel: px(25437425, 2000), // warm-lit developer desk
+  aboutSide: px(33349204, 1200), // programmer workspace with orange glow
   projectsPanel: px(30341205), // warehouse aisle
   emsWeb: px(577210, 1200), // laptop showing a web dashboard
   pda: px(4483942, 1200), // handheld scanner in a warehouse
