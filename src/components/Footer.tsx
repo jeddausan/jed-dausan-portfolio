@@ -29,7 +29,11 @@ export function Footer() {
           </div>
         </div>
         <p className="mt-12 border-t border-white/10 pt-6 text-[13px] text-white/50">
-          © {new Date().getFullYear()} {profile.name}. All rights reserved.
+          © {new Date().getFullYear()} {profile.fullName}. All rights reserved. Stock photos from{' '}
+          <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
+            Pexels
+          </a>
+          .
         </p>
       </div>
     </footer>

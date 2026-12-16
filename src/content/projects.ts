@@ -1,4 +1,5 @@
 import type { Project } from './types';
+import { photos } from './site.ts';
 
 /**
  * PROJECTS
@@ -26,7 +27,7 @@ export const projects: Project[] = [
       'Performance-focused modernization',
     ],
     images: [],
-    cover: 'images/art/cover-ems-web.webp',
+    cover: photos.emsWeb,
     accent: 'cyan',
     featured: true,
   },
@@ -48,7 +49,7 @@ export const projects: Project[] = [
       'Inventory accuracy on handheld devices',
     ],
     images: [],
-    cover: 'images/art/cover-pda.webp',
+    cover: photos.pda,
     accent: 'emerald',
     featured: true,
   },
@@ -97,7 +98,7 @@ export const projects: Project[] = [
     technologies: ['Web Application', 'Multi-tenant architecture'],
     features: ['Order management', 'Delivery management', 'Gallon tracking', 'Multi-tenant: separate data for each station'],
     images: [],
-    cover: 'images/art/cover-refilo.webp',
+    cover: photos.refilo,
     accent: 'cyan',
     featured: true,
   },

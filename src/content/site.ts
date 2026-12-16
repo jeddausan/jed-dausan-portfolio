@@ -6,8 +6,8 @@
  *   Set VITE_FORM_ENDPOINT at build time (GitHub → Settings → Secrets and variables → Actions → Variables).
  */
 export const site = {
-  siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://jeddausan.github.io/jed-dausan-portfolio',
-  formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) || null,
+  siteUrl: (import.meta.env?.VITE_SITE_URL as string | undefined) || 'https://jeddausan.github.io/jed-dausan-portfolio',
+  formEndpoint: (import.meta.env?.VITE_FORM_ENDPOINT as string | undefined) || null,
   defaultTitle: 'Jed Dausan — Warehouse Operations & IT Systems Specialist | Software Developer',
   defaultDescription:
     'John Edward “Jed” Dausan combines warehouse and inventory operations with software development — building ERP, manufacturing and process-automation systems that turn operational challenges into practical digital solutions.',
@@ -21,3 +21,19 @@ export const navLinks = [
   { id: 'approach', label: 'How I work' },
   { id: 'contact', label: 'Contact' },
 ];
+
+/**
+ * Stock photos (Pexels License: free to use, no attribution required).
+ * Served from Pexels' CDN. Replace any value with a local path such as
+ * "images/my-photo.webp" to use your own photo instead.
+ */
+const px = (id: number, w = 1600) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+export const photos = {
+  hero: px(4487364, 2000), // warehouse with orange racking
+  aboutPanel: px(37694202), // orange-backlit keyboard with code
+  aboutSide: px(6424589, 1200), // laptop with code
+  projectsPanel: px(30341205), // warehouse aisle
+  emsWeb: px(943096, 1200), // code on a laptop
+  pda: px(7018662, 1200), // labelled bins on racking
+  refilo: px(37933299, 1200), // water gallons
+};

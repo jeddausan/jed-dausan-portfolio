@@ -28,11 +28,11 @@ export function ProjectCover({ project, className, large }: { project: Project; 
       {project.cover && (
         <img src={asset(project.cover)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       )}
-      <Icon
+      {!project.cover && <Icon
         aria-hidden
         strokeWidth={1.25}
         className={cn('absolute right-[8%] text-white/85', large ? 'top-[22%] h-28 w-28 opacity-60 sm:h-40 sm:w-40' : 'bottom-[10%] h-20 w-20 sm:h-24 sm:w-24')}
-      />
+      />}
     </div>
   );
 }

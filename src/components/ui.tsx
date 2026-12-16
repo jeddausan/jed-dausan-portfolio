@@ -94,7 +94,18 @@ export function SectionHead({
 }
 
 /** Large rounded artwork panel, used for page-opening moments. */
-export function Panel({ image, children, className }: { image: string; children: ReactNode; className?: string }) {
+export function Panel({
+  image,
+  children,
+  className,
+  tint,
+}: {
+  image: string;
+  children: ReactNode;
+  className?: string;
+  /** Warm colour wash over a photo so white text stays readable. */
+  tint?: boolean;
+}) {
   return (
     <div className={cn('panel', className)}>
       <img
@@ -104,7 +115,14 @@ export function Panel({ image, children, className }: { image: string; children:
         decoding="async"
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/25 via-black/5 to-transparent" />
+      {tint && <div aria-hidden className="absolute inset-0 -z-10 bg-[#ff5c1a]/55 mix-blend-multiply" />}
+      <div
+        aria-hidden
+        className={cn(
+          'absolute inset-0 -z-10 bg-gradient-to-r',
+          tint ? 'from-black/55 via-black/25 to-black/10' : 'from-black/25 via-black/5 to-transparent',
+        )}
+      />
       {children}
     </div>
   );

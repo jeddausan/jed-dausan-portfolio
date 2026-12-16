@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { projectCategories, visibleProjects } from '../content/projects';
 import type { Project } from '../content/types';
 import { Panel, SectionHead } from '../components/ui';
+import { photos } from '../content/site';
 import { ProjectCover } from '../components/ProjectCover';
 import { cn } from '../lib/utils';
 
@@ -27,7 +28,7 @@ export function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="py-10 sm:py-16">
       <div className="shell">
-        <Panel image="images/art/projects.webp" className="min-h-[22rem] sm:min-h-[26rem]">
+        <Panel image={photos.projectsPanel} tint className="min-h-[22rem] sm:min-h-[26rem]">
           <div className="inner grid min-h-[inherit] items-end gap-6 py-10 sm:py-12 md:grid-cols-[1.4fr_1fr]">
             <div>
               <p className="text-[15px] font-semibold text-white/85">Selected work</p>

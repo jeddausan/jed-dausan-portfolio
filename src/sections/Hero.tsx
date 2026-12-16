@@ -1,5 +1,6 @@
 import { profile } from '../content/profile';
 import { techStack } from '../content/skills';
+import { photos } from '../content/site';
 import { PanelNav } from '../components/Navbar';
 import { Panel, PillButton } from '../components/ui';
 import { ResumeButton } from '../components/ResumeButton';
@@ -11,7 +12,7 @@ export function Hero() {
   return (
     <section id="home" aria-label="Introduction">
       <div className="shell pt-3 sm:pt-5">
-        <Panel image="images/art/hero.webp" className="min-h-[calc(100svh-1.5rem)] sm:min-h-[42rem]">
+        <Panel image={photos.hero} tint className="min-h-[calc(100svh-1.5rem)] sm:min-h-[42rem]">
           <div className="inner flex min-h-[inherit] flex-col">
             <PanelNav />
             <div className="grid flex-1 items-end gap-10 pt-10 pb-10 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-16">

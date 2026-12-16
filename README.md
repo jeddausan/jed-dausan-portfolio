@@ -18,7 +18,7 @@ Built with React, TypeScript, Vite and Tailwind CSS, set in Inter. It deploys au
 - Dark, panel-based design: large rounded artwork panels, two-column section headings, pill buttons, and a floating navigation bar that appears on scroll
 - Smooth scrolling and a single load animation, all respecting the "reduce motion" setting
 - SEO: unique title and description per page, canonical URLs, Open Graph and Twitter tags, JSON-LD `Person` data, `sitemap.xml` and `robots.txt`
-- Generated abstract artwork for panels and project covers in `public/images/art/` (replace with real photos any time)
+- Stock photos from Pexels (free licence, no attribution required; credited in the footer), set in `src/content/site.ts` (`photos`). Replace any of them with your own images there.
 - Custom favicon and app icons, an Open Graph image, a custom 404 page, loading states and an error boundary
 - Accessibility: semantic landmarks, a skip link, visible focus states, labelled controls, and `aria-pressed`/`aria-expanded` on toggles
 - Performance: sections below the fold are code-split, the Inter font is self-hosted, and images are lazy-loaded

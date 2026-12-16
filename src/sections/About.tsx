@@ -1,5 +1,6 @@
 import { profile } from '../content/profile';
 import { journey } from '../content/experience';
+import { photos } from '../content/site';
 import { Panel } from '../components/ui';
 import { ResumeButton } from '../components/ResumeButton';
 import { asset } from '../lib/utils';
@@ -8,7 +9,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="py-10 sm:py-16">
       <div className="shell">
-        <Panel image="images/art/about.webp" className="min-h-[22rem] sm:min-h-[26rem]">
+        <Panel image={photos.aboutPanel} tint className="min-h-[22rem] sm:min-h-[26rem]">
           <div className="inner grid min-h-[inherit] items-end gap-6 py-10 sm:py-12 md:grid-cols-[1.4fr_1fr]">
             <div>
               <p className="text-[15px] font-semibold text-white/85">Operations & IT</p>
@@ -50,12 +51,13 @@ export function About() {
               ) : (
                 <>
                   <img
-                    src={asset('images/art/contact.webp')}
+                    src={photos.aboutSide}
                     alt=""
                     aria-hidden
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                   <div className="absolute inset-x-6 bottom-6 text-white">
                     <p className="text-[4.5rem] leading-none font-bold tracking-[-0.05em] sm:text-[6rem]">JD</p>
                     <p className="mt-2 text-[15px] font-semibold">{profile.fullName}</p>
