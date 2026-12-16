@@ -133,6 +133,7 @@ export function Panel({
             : "from-black/25 via-black/5 to-transparent",
         )}
       />
+      {tint && <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />}
       {children}
     </div>
   );
