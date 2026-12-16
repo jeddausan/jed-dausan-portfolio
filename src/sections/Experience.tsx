@@ -1,49 +1,61 @@
 import { experience } from '../content/experience';
-import { Section } from '../components/Section';
+import { asset } from '../lib/utils';
+import { SectionHead } from '../components/ui';
 
 export function Experience() {
   return (
-    <Section
-      id="experience"
-      title="Experience"
-      intro="Two sides of the same business: running warehouse and inventory operations, and building the systems that support them."
-    >
-      <ol>
-        {experience.map((e, i) => (
-          <li key={i} className="rule grid gap-x-8 gap-y-3 border-t py-8 first:border-t-0 first:pt-0 md:grid-cols-[11rem_minmax(0,1fr)]">
-            <div className="text-[15px]">
-              {e.placeholder ? <span className="todo">Dates to be added</span> : <span className="muted">{e.period}</span>}
-            </div>
-            <div>
-              <h3 className="h3">{e.position}</h3>
-              <p className="mt-1 text-[16px] font-medium">
-                {e.placeholder ? <span className="muted italic">Company to be added</span> : e.company}
-                {e.location ? <span className="muted font-normal">, {e.location}</span> : null}
-              </p>
-              {e.responsibilities.length > 0 && (
-                <ul className="mt-4 max-w-[40rem] list-disc space-y-1.5 pl-5 text-[16px] leading-relaxed marker:text-ink-faint">
-                  {e.responsibilities.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-              )}
-              {e.achievements.length > 0 && (
-                <>
-                  <p className="mt-5 text-[15px] font-semibold">Results</p>
-                  <ul className="mt-2 max-w-[40rem] list-disc space-y-1.5 pl-5 text-[16px] leading-relaxed marker:text-ink-faint">
+    <section id="experience" aria-labelledby="experience-title" className="shell py-16 sm:py-24">
+      <div className="inner">
+        <SectionHead
+          id="experience-title"
+          kicker="Experience"
+          title="Operations and IT, side by side"
+          lead="A career on both sides of the business: running warehouse and inventory operations, and developing the systems that support them."
+        />
+
+        <div className="mt-14 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
+          <div aria-hidden className="relative hidden min-h-[24rem] overflow-hidden rounded-[22px] lg:block">
+            <img src={asset('images/art/about.webp')} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          </div>
+          <ol className="space-y-3">
+            {experience.map((e, i) => (
+              <li key={i} className="surface rounded-[20px] p-6 sm:p-7">
+                <div className="flex items-start justify-between gap-4">
+                  <p className="text-[13px] font-semibold text-accent dark:text-accent-soft">
+                    {e.placeholder ? 'Company to be added' : e.company}
+                    {e.location ? <span className="font-normal faint">, {e.location}</span> : null}
+                  </p>
+                  {e.placeholder ? <span className="todo shrink-0">Dates to be added</span> : <span className="tag shrink-0">{e.period}</span>}
+                </div>
+                <h3 className="h3 mt-2">{e.position}</h3>
+                {e.responsibilities.length > 0 && (
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-[14.5px] leading-relaxed marker:text-ink-faint">
+                    {e.responsibilities.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                )}
+                {e.achievements.length > 0 && (
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-[14.5px] leading-relaxed marker:text-accent">
                     {e.achievements.map((a) => (
                       <li key={a}>{a}</li>
                     ))}
                   </ul>
-                </>
-              )}
-              {e.technologies.length > 0 && (
-                <p className="mt-4 text-[14px] text-ink-faint dark:text-night-soft">Worked with {e.technologies.join(', ')}</p>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </Section>
+                )}
+                {e.technologies.length > 0 && (
+                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                    {e.technologies.map((t) => (
+                      <li key={t} className="tag">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
   );
 }

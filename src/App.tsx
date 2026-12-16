@@ -32,7 +32,7 @@ function ScrollManager() {
 function PageLoader() {
   return (
     <div className="grid min-h-[70svh] place-items-center" role="status" aria-label="Loading">
-      <span className="h-8 w-8 animate-spin rounded-full border-2 border-signal border-t-transparent" />
+      <span className="h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
     </div>
   );
 }

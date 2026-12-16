@@ -1,26 +1,40 @@
 import { expertise } from '../content/skills';
-import { Section } from '../components/Section';
+import { PillButton, SectionHead } from '../components/ui';
 
 export function Expertise() {
   return (
-    <Section
-      id="expertise"
-      title="Expertise"
-      intro="Knowing how the warehouse runs, building the systems behind it, and shipping with modern tools."
-    >
-      <div className="grid gap-12 md:grid-cols-3 md:gap-0">
-        {expertise.map((g, i) => (
-          <div key={g.title} className={i === 0 ? 'md:pr-8' : i === expertise.length - 1 ? 'rule md:border-l md:pl-8' : 'rule md:border-l md:px-8'}>
-            <h3 className="h3">{g.title}</h3>
-            <p className="muted mt-3 text-[15.5px] leading-relaxed">{g.description}</p>
-            <ul className="mt-5 space-y-2 text-[16px]">
-              {g.items.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
+    <section id="expertise" aria-labelledby="expertise-title" className="shell py-16 sm:py-24">
+      <div className="inner">
+        <SectionHead
+          id="expertise-title"
+          kicker="Expertise"
+          title="What I can help you with"
+          lead="From the warehouse floor to the database: running operations, building the systems behind them, and shipping with modern tools."
+        >
+          <div className="mt-6">
+            <PillButton section="contact" tone="dark">
+              Start a conversation
+            </PillButton>
           </div>
-        ))}
+        </SectionHead>
+
+        <div className="mt-14 grid gap-3 md:grid-cols-3">
+          {expertise.map((g) => (
+            <article key={g.title} className="surface flex flex-col rounded-[20px] p-7">
+              <span aria-hidden className="h-[3px] w-14 rounded-full bg-accent" />
+              <h3 className="h3 mt-10 text-[20px]">{g.title}</h3>
+              <p className="mt-2 text-[14.5px] leading-relaxed">{g.description}</p>
+              <ul className="mt-6 flex flex-wrap gap-1.5">
+                {g.items.map((s) => (
+                  <li key={s} className="tag">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

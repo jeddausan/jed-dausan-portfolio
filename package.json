@@ -22,7 +22,6 @@
   },
   "homepage": "https://jeddausan.github.io/jed-dausan-portfolio/",
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/inter": "^5.3.2",
     "lucide-react": "^1.93.0",
     "react": "^19.3.1",

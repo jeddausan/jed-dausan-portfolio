@@ -1,36 +1,61 @@
 import { profile } from '../content/profile';
-import { LocationLabel } from '../components/LocationLabel';
+import { techStack } from '../content/skills';
+import { PanelNav } from '../components/Navbar';
+import { Panel, PillButton } from '../components/ui';
 import { ResumeButton } from '../components/ResumeButton';
-import { scrollToId } from '../lib/utils';
+
+const specialties = ['Warehouse & inventory', 'ERP & manufacturing systems', 'Process automation', 'AI-assisted development'];
 
 export function Hero() {
+  const tools = techStack.flatMap((g) => g.items).filter((t) => !/Applications|Hosting|Integrations/.test(t));
   return (
-    <section id="home" className="pt-28 pb-20 sm:pt-36 sm:pb-28">
-      <div className="wrap grid items-start gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-20">
-        <div className="max-w-[42rem]">
-          <p className="text-lg font-medium text-ink-soft dark:text-night-soft">{profile.hero.greeting}</p>
-          <h1 className="display mt-4 text-[3rem] text-balance sm:text-[4.4rem] lg:text-[4.8rem]">{profile.hero.headline}</h1>
-          <p className="mt-7 max-w-[34rem] text-[1.15rem] leading-relaxed text-ink-soft dark:text-night-soft">
-            {profile.hero.description}
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#projects" onClick={(e) => scrollToId('projects') && e.preventDefault()} className="btn btn-primary">
-              View my projects
-            </a>
-            <a href="#contact" onClick={(e) => scrollToId('contact') && e.preventDefault()} className="btn btn-secondary">
-              Contact me
-            </a>
-            <ResumeButton />
+    <section id="home" aria-label="Introduction">
+      <div className="shell pt-3 sm:pt-5">
+        <Panel image="images/art/hero.webp" className="min-h-[calc(100svh-1.5rem)] sm:min-h-[44rem]">
+          <div className="inner flex min-h-[inherit] flex-col">
+            <PanelNav />
+            <div className="grid flex-1 items-end gap-10 pt-10 pb-10 lg:grid-cols-[1.55fr_1fr] lg:items-center lg:gap-16 lg:pb-6">
+              <div className="rise">
+                <p className="text-[17px] font-medium text-white/85">{profile.hero.greeting}</p>
+                <h1 className="mt-4 text-[2.7rem] leading-[1.02] font-semibold tracking-[-0.035em] text-balance sm:text-[4rem] lg:text-[4.1rem]">
+                  {profile.hero.headline}
+                </h1>
+              </div>
+              <div className="rise max-w-[26rem] lg:justify-self-end">
+                <p className="text-[1.15rem] leading-snug font-semibold">{profile.tagline}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-white/70">{profile.hero.description}</p>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <PillButton section="projects">View my projects</PillButton>
+                  <ResumeButton variant="ghost-light" />
+                </div>
+                {profile.availability.show && (
+                  <p className="mt-6 inline-flex items-center gap-2 text-[13.5px] text-white/75">
+                    <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-400" />
+                    {profile.availability.label}
+                  </p>
+                )}
+              </div>
+            </div>
+            <ol className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 py-7 sm:grid-cols-4">
+              {specialties.map((s, i) => (
+                <li key={s} className="text-[14px] text-white/85">
+                  <span className="block text-[12.5px] font-semibold text-accent-soft">0{i + 1}</span>
+                  {s}
+                </li>
+              ))}
+            </ol>
           </div>
-          {profile.availability.show && (
-            <p className="mt-8 flex items-center gap-2.5 text-[15px] text-ink-soft dark:text-night-soft">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500" />
-              {profile.availability.label}
-            </p>
-          )}
-        </div>
-        <div className="mx-auto w-full max-w-[400px] lg:mt-3">
-          <LocationLabel />
+        </Panel>
+      </div>
+
+      <div className="shell">
+        <div className="inner flex flex-col gap-4 py-10 sm:flex-row sm:items-center sm:gap-10">
+          <p className="shrink-0 text-[13px] leading-tight font-medium strong">Tools I build with</p>
+          <ul className="flex flex-wrap gap-x-7 gap-y-2 text-[15px] font-semibold faint">
+            {tools.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -3,36 +3,37 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design tokens
- * Paper and label stock in light gray/white, print in deep navy,
- * electric blue reserved for links and actions, cyan only for "in progress" state.
+ * Tokens: near-black / white, one electric-blue accent, cyan in the artwork only.
+ * Hero panels stay dark in both themes because they sit on artwork.
  */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Archivo Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-paper: #eef0f2;
-  --color-stock: #ffffff;
-  --color-ink: #0e1a33;
-  --color-ink-soft: #46526a;
-  --color-ink-faint: #7a8498;
-  --color-rule: #d3d8e0;
-  --color-signal: #1f45ff;
-  --color-signal-deep: #1636d6;
-  --color-flow: #00a3c4;
+  --color-page: #f3f4f6;
+  --color-card: #ffffff;
+  --color-card-2: #eceef2;
+  --color-ink: #0b0d12;
+  --color-ink-soft: #4b5563;
+  --color-ink-faint: #8b93a1;
+  --color-line: #e3e6eb;
 
-  --color-night: #0a1428;
-  --color-night-raised: #101d36;
-  --color-night-rule: #23324f;
-  --color-night-ink: #e6ebf3;
-  --color-night-soft: #a3aec2;
-  --color-night-signal: #7c95ff;
+  --color-dpage: #0b0c10;
+  --color-dcard: #15171d;
+  --color-dcard-2: #1c1f27;
+  --color-dink: #f4f5f7;
+  --color-dsoft: #a1a7b3;
+  --color-dfaint: #6b7280;
+  --color-dline: #242833;
+
+  --color-accent: #2f6bff;
+  --color-accent-strong: #1f55e6;
+  --color-accent-soft: #6f9bff;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 1.5rem;
     -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -48,79 +49,100 @@
     }
   }
   body {
-    @apply bg-paper font-sans text-[17px] leading-[1.6] text-ink antialiased dark:bg-night dark:text-night-ink;
-    font-feature-settings: 'cv11', 'ss01';
+    @apply bg-page font-sans text-[16px] leading-relaxed text-ink-soft antialiased dark:bg-dpage dark:text-dsoft;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
   }
   ::selection {
-    @apply bg-signal text-white;
+    @apply bg-accent text-white;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-signal dark:outline-night-signal;
-  }
-  a {
-    text-underline-offset: 0.2em;
-    text-decoration-thickness: 1px;
+    @apply rounded-md outline-2 outline-offset-2 outline-accent;
   }
 }
 
 @layer components {
-  .wrap {
-    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
+  .shell {
+    @apply mx-auto w-full max-w-[1240px] px-3 sm:px-5;
   }
-  .display {
-    font-family: var(--font-display);
-    font-stretch: 72%;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 0.95;
+  .inner {
+    @apply px-5 sm:px-10 lg:px-14;
   }
-  .h2 {
-    font-family: var(--font-display);
-    font-stretch: 78%;
-    font-weight: 750;
-    @apply text-[2.25rem] leading-[1.02] tracking-[-0.005em] sm:text-[3rem];
+  .strong {
+    @apply text-ink dark:text-dink;
   }
-  .h3 {
-    font-family: var(--font-display);
-    font-stretch: 88%;
-    font-weight: 700;
-    @apply text-[1.3rem] leading-tight;
-  }
-  .muted {
-    @apply text-ink-soft dark:text-night-soft;
+  .faint {
+    @apply text-ink-faint dark:text-dfaint;
   }
   .rule {
-    @apply border-rule dark:border-night-rule;
+    @apply border-line dark:border-dline;
+  }
+  .surface {
+    @apply bg-card dark:bg-dcard;
+  }
+  .kicker {
+    @apply text-[15px] font-semibold text-accent dark:text-accent-soft;
+  }
+  .heading {
+    @apply text-[2rem] leading-[1.08] font-semibold tracking-[-0.025em] text-balance text-ink sm:text-[2.6rem] dark:text-dink;
+  }
+  .lead {
+    @apply text-[1.12rem] leading-snug font-medium text-ink sm:text-[1.25rem] dark:text-dink;
+  }
+  .h3 {
+    @apply text-[18px] leading-snug font-semibold tracking-[-0.01em] text-ink dark:text-dink;
   }
   .link {
-    @apply font-medium text-signal underline decoration-signal/40 hover:decoration-signal dark:text-night-signal dark:decoration-night-signal/40;
+    @apply font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent dark:text-accent-soft;
   }
-  .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] px-5 text-[15px] font-semibold transition-colors duration-150 select-none disabled:cursor-not-allowed disabled:opacity-60;
+  .pill-btn {
+    @apply inline-flex min-h-11 items-center gap-3 rounded-full py-1.5 pr-1.5 pl-5 text-[14.5px] font-semibold transition-colors duration-150 select-none disabled:cursor-not-allowed disabled:opacity-60;
   }
-  .btn-primary {
-    @apply bg-signal text-white hover:bg-signal-deep dark:bg-night-signal dark:text-night dark:hover:bg-white;
+  .pill-btn-accent {
+    @apply bg-accent text-white hover:bg-accent-strong;
   }
-  .btn-secondary {
-    @apply border border-ink/25 text-ink hover:border-ink dark:border-night-ink/25 dark:text-night-ink dark:hover:border-night-ink;
+  .pill-btn-light {
+    @apply bg-white text-ink hover:bg-white/90;
+  }
+  .pill-btn-dark {
+    @apply bg-ink text-white hover:bg-ink/85 dark:bg-white dark:text-ink dark:hover:bg-white/90;
+  }
+  .pill-btn-ghost {
+    @apply border border-current/25 hover:border-current/60;
+  }
+  .arrow-dot {
+    @apply grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent text-white transition-transform duration-200 group-hover:translate-x-0.5;
   }
   .tag {
-    @apply inline-flex items-center rounded-[3px] bg-ink/[0.06] px-2 py-0.5 text-[13px] font-medium text-ink-soft dark:bg-white/[0.07] dark:text-night-soft;
+    @apply inline-flex items-center rounded-full bg-card-2 px-3 py-1 text-[12.5px] leading-5 font-medium text-ink-soft dark:bg-dcard-2 dark:text-dsoft;
   }
   .todo {
-    @apply inline-flex items-center rounded-[3px] border border-dashed border-ink-faint px-1.5 py-px text-[12px] font-medium text-ink-soft dark:border-night-soft/60 dark:text-night-soft;
+    @apply inline-flex items-center rounded-full border border-dashed border-ink-faint/70 px-2.5 py-0.5 text-[12px] font-medium text-ink-soft dark:border-dfaint dark:text-dsoft;
+  }
+  .panel {
+    @apply relative isolate overflow-hidden rounded-[28px] bg-[#0b0c10] text-white sm:rounded-[36px];
   }
 }
 
-/* The one orchestrated motion on the page: the hero label feeds out of a printer slot. */
-@keyframes label-feed {
+@keyframes rise {
   from {
-    transform: translateY(-104%);
+    opacity: 0;
+    transform: translateY(14px);
   }
   to {
-    transform: translateY(0);
+    opacity: 1;
+    transform: none;
   }
 }
-.label-feed {
-  animation: label-feed 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.25s both;
+/* The single page-load moment: the hero copy settles in. */
+.rise > * {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.rise > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.rise > *:nth-child(4) {
+  animation-delay: 0.24s;
 }

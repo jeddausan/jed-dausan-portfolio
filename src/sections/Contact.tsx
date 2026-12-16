@@ -2,8 +2,7 @@ import { Loader2 } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
 import { contact } from '../content/profile';
 import { site } from '../content/site';
-import { ResumeButton } from '../components/ResumeButton';
-import { Section } from '../components/Section';
+import { Panel, PillButton } from '../components/ui';
 import { SocialLinks } from '../components/SocialLinks';
 import {
   LIMITS,
@@ -14,7 +13,7 @@ import {
   type ContactErrors,
   type ContactFields,
 } from '../lib/contact';
-import { cn } from '../lib/utils';
+import { asset, cn } from '../lib/utils';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured';
 const empty: ContactFields = { name: '', email: '', subject: '', message: '', company: '' };
@@ -34,9 +33,9 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 flex items-baseline justify-between text-[15px] font-semibold">
+      <label htmlFor={id} className="mb-1.5 flex items-baseline justify-between text-[14px] font-medium strong">
         {label}
-        {optional && <span className="text-[13px] font-normal text-ink-faint">Optional</span>}
+        {optional && <span className="text-[13px] font-normal faint">Optional</span>}
       </label>
       {children}
       {error && (
@@ -50,8 +49,8 @@ function Field({
 
 const inputCls = (err?: string) =>
   cn(
-    'w-full rounded-[4px] border bg-stock px-3.5 py-3 text-[16px] text-ink placeholder:text-ink-faint outline-none transition-colors focus:border-signal focus:ring-1 focus:ring-signal dark:bg-night-raised dark:text-night-ink dark:focus:border-night-signal dark:focus:ring-night-signal',
-    err ? 'border-rose-600' : 'border-ink/25 dark:border-night-rule',
+    'w-full rounded-xl border bg-page px-4 py-3 text-[16px] text-ink placeholder:text-ink-faint outline-none transition-colors focus:border-accent focus:ring-4 focus:ring-accent/15 dark:bg-dcard-2 dark:text-dink dark:placeholder:text-dfaint',
+    err ? 'border-rose-500' : 'border-transparent',
   );
 
 export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: string | null }) {
@@ -99,10 +98,10 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
 
   if (status === 'sent') {
     return (
-      <div role="status" className="rule border-t-2 border-ink py-8 dark:border-night-ink">
+      <div role="status" className="surface rounded-[22px] p-8">
         <h3 className="h3">Message sent</h3>
-        <p className="muted mt-2">Thanks for getting in touch. I’ll reply to the email address you gave.</p>
-        <button type="button" className="btn btn-secondary mt-6" onClick={() => setStatus('idle')}>
+        <p className="mt-2">Thanks for getting in touch. I’ll reply to the email address you gave.</p>
+        <button type="button" className="pill-btn pill-btn-dark mt-6 pr-5" onClick={() => setStatus('idle')}>
           Send another message
         </button>
       </div>
@@ -110,7 +109,7 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative max-w-[40rem] space-y-5" aria-label="Contact form">
+    <form onSubmit={onSubmit} noValidate className="surface relative space-y-5 rounded-[22px] p-6 sm:p-8" aria-label="Contact form">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="contact-name" label="Name" error={errors.name}>
           <input
@@ -176,7 +175,7 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
       </div>
 
       {status === 'error' && (
-        <p role="alert" className="border-l-2 border-rose-600 py-1 pl-3 text-[15px] text-rose-800 dark:text-rose-300">
+        <p role="alert" className="rounded-lg bg-rose-500/10 px-3.5 py-2.5 text-[14.5px] text-rose-800 dark:text-rose-300">
           <span>
             Your message wasn’t sent. Try again in a moment
             {contact.email ? (
@@ -192,7 +191,7 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
         </p>
       )}
       {status === 'unconfigured' && (
-        <p role="alert" className="border-l-2 border-amber-500 py-1 pl-3 text-[15px] text-amber-900 dark:text-amber-200">
+        <p role="alert" className="rounded-lg bg-amber-500/10 px-3.5 py-2.5 text-[14.5px] text-amber-900 dark:text-amber-200">
           <span>
             This form isn’t connected yet, so your message wasn’t sent.
             {contact.email ? (
@@ -210,7 +209,7 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
         </p>
       )}
 
-      <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={status === 'sending'}>
+      <button type="submit" className="pill-btn pill-btn-accent w-full justify-center pr-5" disabled={status === 'sending'}>
         {status === 'sending' ? (
           <>
             <Loader2 size={16} className="animate-spin" aria-hidden /> Sending…
@@ -225,32 +224,58 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
 
 export function Contact() {
   return (
-    <Section
-      id="contact"
-      title="Get in touch"
-      intro="Have an operational problem, a system to modernize, or an idea for a digital product? Tell me about it."
-    >
-      <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_16rem]">
-        <ContactForm />
-        <aside className="space-y-6 text-[16px]">
-          {contact.email && (
+    <section id="contact" aria-labelledby="contact-title" className="py-10 sm:py-16">
+      <div className="shell">
+        <Panel image="images/art/contact.webp" className="min-h-[22rem] sm:min-h-[26rem]">
+          <div className="inner grid min-h-[inherit] items-end gap-6 py-10 sm:py-12 md:grid-cols-[1.4fr_1fr]">
             <div>
-              <p className="font-semibold">Email</p>
-              <a href={`mailto:${contact.email}`} className="link mt-1 inline-block">
-                {contact.email}
-              </a>
+              <p className="text-[15px] font-semibold text-accent-soft">Get in touch</p>
+              <p aria-hidden className="mt-2 text-[3.4rem] leading-none font-semibold tracking-[-0.04em] sm:text-[6rem]">
+                Contact
+              </p>
             </div>
-          )}
-          <div>
-            <p className="font-semibold">Elsewhere</p>
-            <SocialLinks className="mt-2" />
+            <p className="max-w-[20rem] text-[1.15rem] leading-snug font-semibold md:justify-self-end">
+              Let’s build something that works. Start the conversation today.
+            </p>
           </div>
-          <div>
-            <p className="font-semibold">Resume</p>
-            <ResumeButton variant="link" className="mt-1 inline-block" />
-          </div>
-        </aside>
+        </Panel>
       </div>
-    </Section>
+
+      <div className="shell pt-16 sm:pt-24">
+        <div className="inner grid gap-10 md:grid-cols-2 md:gap-12">
+          <div>
+            <p className="kicker">Contact me</p>
+            <h2 id="contact-title" className="heading mt-3">
+              Let’s create something useful together
+            </h2>
+            <p className="lead mt-6 max-w-[28rem]">
+              Whether it’s an operational problem, a system to modernize or a new product idea, I’d like to hear about it.
+            </p>
+            <div className="mt-8 space-y-4 text-[15px]">
+              {contact.email && (
+                <p>
+                  <span className="block text-[13px] faint">Email</span>
+                  <a href={`mailto:${contact.email}`} className="link">
+                    {contact.email}
+                  </a>
+                </p>
+              )}
+              <div>
+                <span className="block text-[13px] faint">Elsewhere</span>
+                <SocialLinks className="mt-1" />
+              </div>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {contact.resume && (
+                <PillButton href={asset(contact.resume)} download tone="dark">
+                  Download resume
+                </PillButton>
+              )}
+            </div>
+          </div>
+          <ContactForm />
+        </div>
+      </div>
+    </section>
   );
 }

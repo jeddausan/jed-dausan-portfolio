@@ -37,7 +37,7 @@ describe('home page', () => {
     renderAt('/');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Building Better Systems Through');
     expect(screen.getByRole('link', { name: /view my projects/i })).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /contact me/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: /get in touch/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole('link', { name: /(download|request) resume/i }).length).toBeGreaterThan(0);
   });
 
@@ -59,9 +59,9 @@ describe('home page', () => {
     const user = userEvent.setup();
     document.documentElement.classList.add('dark');
     renderAt('/');
-    await user.click(screen.getByRole('button', { name: /switch to light theme/i }));
+    await user.click(screen.getAllByRole('button', { name: /switch to light theme/i })[0]);
     expect(document.documentElement.classList.contains('dark')).toBe(false);
-    await user.click(screen.getByRole('button', { name: /switch to dark theme/i }));
+    await user.click(screen.getAllByRole('button', { name: /switch to dark theme/i })[0]);
     expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
 });
@@ -75,12 +75,12 @@ describe('routing', () => {
 
   it('shows the 404 page for unknown routes and unknown projects', async () => {
     renderAt('/nope');
-    expect(await screen.findByText(/isn’t in stock/i)).toBeInTheDocument();
+    expect(await screen.findByText(/page not found/i)).toBeInTheDocument();
   });
 
   it('shows the 404 page for an unknown project slug', async () => {
     renderAt('/projects/does-not-exist');
-    expect(await screen.findByText(/isn’t in stock/i)).toBeInTheDocument();
+    expect(await screen.findByText(/page not found/i)).toBeInTheDocument();
   });
 });
 

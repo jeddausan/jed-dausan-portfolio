@@ -1,40 +1,50 @@
 import { profile } from '../content/profile';
 import { journey } from '../content/experience';
-import { Section } from '../components/Section';
+import { SectionHead } from '../components/ui';
+import { ResumeButton } from '../components/ResumeButton';
 
 export function About() {
   return (
-    <Section id="about" title="About" intro={profile.tagline}>
-      <div className="max-w-[40rem] space-y-5 text-[1.075rem] leading-[1.7]">
-        {profile.bio.map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
+    <section id="about" aria-labelledby="about-title" className="shell py-16 sm:py-24">
+      <div className="inner">
+        <SectionHead
+          id="about-title"
+          kicker="About me"
+          title="Where business operations meet technology"
+          lead="I understand how the work really gets done on the floor, and I build the software that makes it easier."
+        >
+          <div className="mt-6 max-w-[34rem] space-y-4 text-[15.5px] leading-[1.75]">
+            {profile.bio.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+          <div className="mt-7">
+            <ResumeButton />
+          </div>
+        </SectionHead>
+
+        <ul aria-label="Areas of experience" className="mt-14 flex flex-wrap gap-2">
+          {profile.focusAreas.map((a) => (
+            <li key={a} className="tag text-[13.5px]">
+              {a}
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="h3 mt-16">My path so far</h3>
+        <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {journey.map((m, i) => (
+            <li key={m.title} className="surface rounded-[20px] p-6">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12.5px] font-semibold text-accent dark:text-accent-soft">0{i + 1}</span>
+                {m.placeholder ? <span className="todo">Year to be added</span> : <span className="tag">{m.period}</span>}
+              </div>
+              <p className="h3 mt-8">{m.title}</p>
+              <p className="mt-2 text-[14.5px] leading-relaxed">{m.description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-
-      <h3 className="h3 mt-14">Areas of experience</h3>
-      <ul className="mt-4 grid max-w-[40rem] grid-cols-1 gap-x-8 sm:grid-cols-2">
-        {profile.focusAreas.map((a) => (
-          <li key={a} className="rule border-b py-2.5 text-[16px]">
-            {a}
-          </li>
-        ))}
-      </ul>
-
-      <h3 className="h3 mt-14">How I got here</h3>
-      <ol className="mt-5 max-w-[44rem]">
-        {journey.map((m, i) => (
-          <li key={m.title} className="rule grid grid-cols-[3.5rem_1fr] gap-4 border-t py-5 sm:grid-cols-[6rem_1fr]">
-            <span className="display text-[1.9rem] leading-none text-ink-faint dark:text-night-soft">{i + 1}</span>
-            <div>
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold">
-                {m.title}
-                {m.placeholder ? <span className="todo">Year to be added</span> : <span className="muted font-normal">{m.period}</span>}
-              </p>
-              <p className="muted mt-1.5 text-[16px] leading-relaxed">{m.description}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </Section>
+    </section>
   );
 }

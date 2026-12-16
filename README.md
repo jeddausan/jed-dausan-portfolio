@@ -4,7 +4,7 @@ Personal portfolio of **Jed Dausan**, Warehouse Operations & IT Systems Speciali
 
 **Live site:** https://jeddausan.github.io/jed-dausan-portfolio/
 
-Built with React, TypeScript, Vite and Tailwind CSS. Type is set in Archivo (condensed display) and Inter (body). It deploys automatically to GitHub Pages on every push to `main`.
+Built with React, TypeScript, Vite and Tailwind CSS, set in Inter. It deploys automatically to GitHub Pages on every push to `main`.
 
 ---
 
@@ -15,9 +15,10 @@ Built with React, TypeScript, Vite and Tailwind CSS. Type is set in Archivo (con
 - Sections: Hero, About (with a professional-journey timeline), Expertise, Projects, Experience, Technology Stack, Approach and Contact
 - Project filtering by category, plus a separate page for each project (`/projects/<slug>`)
 - Contact form with validation, a honeypot field, a minimum-fill-time check and a link limit for spam protection
-- Smooth scrolling and a single load animation (the hero label "printing"), all respecting the "reduce motion" setting
+- Dark, panel-based design: large rounded artwork panels, two-column section headings, pill buttons, and a floating navigation bar that appears on scroll
+- Smooth scrolling and a single load animation, all respecting the "reduce motion" setting
 - SEO: unique title and description per page, canonical URLs, Open Graph and Twitter tags, JSON-LD `Person` data, `sitemap.xml` and `robots.txt`
-- A hero built as a warehouse location label with a real, scannable Code 128 barcode
+- Generated abstract artwork for panels and project covers in `public/images/art/` (replace with real photos any time)
 - Custom favicon and app icons, an Open Graph image, a custom 404 page, loading states and an error boundary
 - Accessibility: semantic landmarks, a skip link, visible focus states, labelled controls, and `aria-pressed`/`aria-expanded` on toggles
 - Performance: sections below the fold are code-split, the Inter font is self-hosted, and images are lazy-loaded

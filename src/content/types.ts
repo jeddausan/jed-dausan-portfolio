@@ -16,6 +16,8 @@ export interface Project {
   /** Image paths relative to /public (e.g. "images/projects/bumpbites-1.webp"). Empty = visual placeholder. */
   images: string[];
   links?: { label: string; href: string }[];
+  /** Cover artwork for cards (abstract art, path relative to /public). Real screenshots go in `images`. */
+  cover?: string;
   /** Visual accent used for the generated placeholder art. */
   accent: 'blue' | 'cyan' | 'violet' | 'emerald' | 'amber';
   featured?: boolean;

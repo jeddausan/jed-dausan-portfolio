@@ -1,24 +1,26 @@
 import { approach } from '../content/skills';
-import { Section } from '../components/Section';
+import { SectionHead } from '../components/ui';
 
 export function Approach() {
   return (
-    <Section
-      id="approach"
-      title="How I work"
-      intro="It starts with how the work is really done on the floor, and it keeps going after launch."
-    >
-      <ol className="grid gap-x-10 sm:grid-cols-2">
-        {approach.map((s, i) => (
-          <li key={s.title} className="rule grid grid-cols-[3rem_1fr] gap-3 border-t py-6">
-            <span className="display text-[2.2rem] leading-[0.9] text-signal dark:text-night-signal">{i + 1}</span>
-            <div>
-              <h3 className="font-semibold">{s.title}</h3>
-              <p className="muted mt-1.5 text-[15.5px] leading-relaxed">{s.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </Section>
+    <section id="approach" aria-labelledby="approach-title" className="shell py-16 sm:py-24">
+      <div className="inner">
+        <SectionHead
+          id="approach-title"
+          kicker="How I work"
+          title="From the floor to working software"
+          lead="A practical process that starts with how the work is really done, and keeps going after launch."
+        />
+        <ol className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {approach.map((s, i) => (
+            <li key={s.title} className="surface rounded-[20px] p-6">
+              <span className="text-[12.5px] font-semibold text-accent dark:text-accent-soft">Step {i + 1}</span>
+              <h3 className="h3 mt-6">{s.title}</h3>
+              <p className="mt-2 text-[14.5px] leading-relaxed">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
