@@ -1,11 +1,8 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Info } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { getProject, visibleProjects } from '../content/projects';
-import { ProjectArt } from '../components/ProjectArt';
-import { Reveal } from '../components/Reveal';
-import { categoryStyle } from '../sections/Projects';
+import { StatusMark } from '../sections/Projects';
 import { usePageMeta } from '../lib/seo';
-import { asset, cn } from '../lib/utils';
+import { asset } from '../lib/utils';
 import NotFound from './NotFound';
 
 export default function ProjectDetail() {
@@ -22,96 +19,90 @@ export default function ProjectDetail() {
   const next = visibleProjects[(idx + 1) % visibleProjects.length];
 
   return (
-    <article className="pt-28 pb-24">
-      <div className="container-x">
-        <Link
-          to="/#projects"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-        >
-          <ArrowLeft size={16} aria-hidden /> All projects
+    <article className="pt-28 pb-24 sm:pt-32">
+      <div className="wrap">
+        <Link to="/#projects" className="link text-[15px]">
+          Back to all projects
         </Link>
 
-        <Reveal className="mt-8 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={cn('rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1', categoryStyle(project.category))}>
-              {project.category}
-            </span>
-            <span className="chip">{project.status}</span>
+        <header className="mt-10 max-w-[48rem]">
+          <h1 className="display text-[2.9rem] sm:text-[4.4rem]">{project.title}</h1>
+          <p className="muted mt-6 max-w-[40rem] text-[1.15rem] leading-relaxed">{project.description}</p>
+        </header>
+
+        <dl className="mt-10 grid grid-cols-2 border-y-2 border-ink text-[15px] sm:grid-cols-4 dark:border-night-ink">
+          <div className="rule border-r py-4 pr-4">
+            <dt className="text-ink-faint dark:text-night-soft">Type</dt>
+            <dd className="mt-1 font-semibold">{project.category}</dd>
           </div>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{project.title}</h1>
-          <p className="mt-5 text-lg leading-relaxed text-pretty text-slate-600 dark:text-slate-400">{project.description}</p>
-        </Reveal>
+          <div className="rule py-4 pl-4 sm:border-r sm:pr-4">
+            <dt className="text-ink-faint dark:text-night-soft">Status</dt>
+            <dd className="mt-1 font-semibold">
+              <StatusMark status={project.status} />
+            </dd>
+          </div>
+          <div className="rule col-span-2 border-t py-4 sm:border-t-0 sm:pl-4">
+            <dt className="text-ink-faint dark:text-night-soft">Built with</dt>
+            <dd className="mt-1 font-semibold">{project.technologies.join(', ')}</dd>
+          </div>
+        </dl>
 
-        <Reveal delay={0.08} className="card mt-10 aspect-[16/8] overflow-hidden">
-          <ProjectArt project={project} large />
-        </Reveal>
-
-        {project.images.length > 1 && (
-          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {project.images.slice(1).map((src) => (
+        {project.images.length > 0 && (
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {project.images.map((src, i) => (
               <img
                 key={src}
                 src={asset(src)}
-                alt={`${project.title} screenshot`}
-                loading="lazy"
+                alt={`${project.title}, screenshot ${i + 1}`}
+                loading={i === 0 ? 'eager' : 'lazy'}
                 decoding="async"
-                className="card aspect-video w-full object-cover"
+                className={i === 0 ? 'w-full rounded-[4px] sm:col-span-2' : 'w-full rounded-[4px]'}
               />
             ))}
           </div>
         )}
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-          <Reveal>
-            <h2 className="text-xl font-semibold tracking-tight">Features & modules</h2>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+          <section aria-labelledby="features-title">
+            <h2 id="features-title" className="h3">
+              What it does
+            </h2>
+            <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
               {project.features.map((f) => (
-                <li key={f} className="flex items-start gap-2.5 text-[15px]">
-                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-electric-500" aria-hidden />
+                <li key={f} className="rule border-b py-3 text-[16px]">
                   {f}
                 </li>
               ))}
             </ul>
-          </Reveal>
-          <Reveal delay={0.08} className="space-y-5">
-            <div className="card p-5">
-              <h2 className="text-sm font-semibold tracking-wide text-slate-500 uppercase">Technologies</h2>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {project.technologies.map((t) => (
-                  <li key={t} className="chip">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          </section>
+          <aside className="space-y-6">
             {project.context && (
-              <div className="card flex gap-3 p-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                <Info size={18} className="mt-0.5 shrink-0 text-electric-500" aria-hidden />
-                <p>{project.context}</p>
+              <div className="border-l-2 border-signal pl-4 text-[15px] leading-relaxed dark:border-night-signal">
+                <p className="font-semibold">About this project</p>
+                <p className="muted mt-1">{project.context}</p>
               </div>
             )}
             {project.links && project.links.length > 0 && (
-              <div className="flex flex-wrap gap-2">
+              <ul className="space-y-2">
                 {project.links.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                    {l.label} <ExternalLink size={15} aria-hidden />
-                  </a>
+                  <li key={l.href}>
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="link">
+                      {l.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
-          </Reveal>
+          </aside>
         </div>
 
         {next && next.slug !== project.slug && (
-          <Link
-            to={`/projects/${next.slug}`}
-            className="card group mt-16 flex items-center justify-between gap-4 p-6 transition hover:border-electric-500/40"
-          >
-            <div>
-              <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Next project</p>
-              <p className="mt-1 text-lg font-semibold tracking-tight">{next.title}</p>
-            </div>
-            <ArrowRight className="text-electric-500 transition group-hover:translate-x-1" aria-hidden />
+          <Link to={`/projects/${next.slug}`} className="group rule mt-20 block border-t-2 border-ink pt-5 dark:border-night-ink">
+            <span className="muted text-[15px]">Next project</span>
+            <span className="display mt-2 block text-[2rem] group-hover:text-signal sm:text-[2.6rem] dark:group-hover:text-night-signal">
+              {next.title}
+            </span>
           </Link>
         )}
       </div>

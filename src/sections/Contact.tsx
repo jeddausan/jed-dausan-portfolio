@@ -1,9 +1,9 @@
-import { AlertCircle, CheckCircle2, Loader2, Mail, Send } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
 import { contact } from '../content/profile';
 import { site } from '../content/site';
 import { ResumeButton } from '../components/ResumeButton';
-import { Reveal, SectionHeading } from '../components/Reveal';
+import { Section } from '../components/Section';
 import { SocialLinks } from '../components/SocialLinks';
 import {
   LIMITS,
@@ -34,13 +34,13 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 flex items-baseline justify-between text-sm font-medium">
+      <label htmlFor={id} className="mb-1.5 flex items-baseline justify-between text-[15px] font-semibold">
         {label}
-        {optional && <span className="text-xs font-normal text-slate-400">Optional</span>}
+        {optional && <span className="text-[13px] font-normal text-ink-faint">Optional</span>}
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
+        <p id={`${id}-error`} className="mt-1.5 text-[14px] font-medium text-rose-700 dark:text-rose-300">
           {error}
         </p>
       )}
@@ -50,8 +50,8 @@ function Field({
 
 const inputCls = (err?: string) =>
   cn(
-    'w-full rounded-xl border bg-white/80 px-4 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 transition outline-none focus:border-electric-500 focus:ring-4 focus:ring-electric-500/15 dark:bg-ink-950/50 dark:text-white dark:placeholder:text-slate-500',
-    err ? 'border-rose-500/70' : 'border-slate-200 dark:border-white/10',
+    'w-full rounded-[4px] border bg-stock px-3.5 py-3 text-[16px] text-ink placeholder:text-ink-faint outline-none transition-colors focus:border-signal focus:ring-1 focus:ring-signal dark:bg-night-raised dark:text-night-ink dark:focus:border-night-signal dark:focus:ring-night-signal',
+    err ? 'border-rose-600' : 'border-ink/25 dark:border-night-rule',
   );
 
 export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: string | null }) {
@@ -99,11 +99,10 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
 
   if (status === 'sent') {
     return (
-      <div role="status" className="card flex flex-col items-center p-10 text-center">
-        <CheckCircle2 size={40} className="text-emerald-500" aria-hidden />
-        <h3 className="mt-4 text-xl font-semibold">Message sent</h3>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Thanks for reaching out — I’ll get back to you as soon as I can.</p>
-        <button type="button" className="btn btn-ghost mt-6" onClick={() => setStatus('idle')}>
+      <div role="status" className="rule border-t-2 border-ink py-8 dark:border-night-ink">
+        <h3 className="h3">Message sent</h3>
+        <p className="muted mt-2">Thanks for getting in touch. I’ll reply to the email address you gave.</p>
+        <button type="button" className="btn btn-secondary mt-6" onClick={() => setStatus('idle')}>
           Send another message
         </button>
       </div>
@@ -111,7 +110,7 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="card relative space-y-5 p-6 sm:p-8" aria-label="Contact form">
+    <form onSubmit={onSubmit} noValidate className="relative max-w-[40rem] space-y-5" aria-label="Contact form">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="contact-name" label="Name" error={errors.name}>
           <input
@@ -177,10 +176,9 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
       </div>
 
       {status === 'error' && (
-        <p role="alert" className="flex items-start gap-2 rounded-xl bg-rose-500/10 p-3 text-sm text-rose-700 dark:text-rose-300">
-          <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden />
+        <p role="alert" className="border-l-2 border-rose-600 py-1 pl-3 text-[15px] text-rose-800 dark:text-rose-300">
           <span>
-            Your message couldn’t be sent. Please try again in a moment
+            Your message wasn’t sent. Try again in a moment
             {contact.email ? (
               <>
                 , or{' '}
@@ -194,10 +192,9 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
         </p>
       )}
       {status === 'unconfigured' && (
-        <p role="alert" className="flex items-start gap-2 rounded-xl bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-200">
-          <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden />
+        <p role="alert" className="border-l-2 border-amber-500 py-1 pl-3 text-[15px] text-amber-900 dark:text-amber-200">
           <span>
-            The contact form isn’t connected yet, so this message was not sent.
+            This form isn’t connected yet, so your message wasn’t sent.
             {contact.email ? (
               <>
                 {' '}
@@ -207,7 +204,7 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
                 .
               </>
             ) : (
-              <> Please reach out through one of the links on this page.</>
+              <> Reach me through one of the links on this page instead.</>
             )}
           </span>
         </p>
@@ -219,9 +216,7 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
             <Loader2 size={16} className="animate-spin" aria-hidden /> Sending…
           </>
         ) : (
-          <>
-            <Send size={16} aria-hidden /> Send message
-          </>
+          'Send message'
         )}
       </button>
     </form>
@@ -230,36 +225,32 @@ export function ContactForm({ endpoint = site.formEndpoint }: { endpoint?: strin
 
 export function Contact() {
   return (
-    <section id="contact" className="section">
-      <div className="container-x">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+    <Section
+      id="contact"
+      title="Get in touch"
+      intro="Have an operational problem, a system to modernize, or an idea for a digital product? Tell me about it."
+    >
+      <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_16rem]">
+        <ContactForm />
+        <aside className="space-y-6 text-[16px]">
+          {contact.email && (
+            <div>
+              <p className="font-semibold">Email</p>
+              <a href={`mailto:${contact.email}`} className="link mt-1 inline-block">
+                {contact.email}
+              </a>
+            </div>
+          )}
           <div>
-            <SectionHeading
-              eyebrow="Contact"
-              title="Let’s build something that works."
-              lead="Have an operational challenge, a system to modernize, or an idea for a digital product? I’d like to hear about it."
-            />
-            <Reveal delay={0.1} className="mt-8 space-y-5">
-              {contact.email && (
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="flex items-center gap-3 text-base font-medium hover:text-electric-600 dark:hover:text-electric-300"
-                >
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-electric-500/10 text-electric-600 dark:text-electric-300">
-                    <Mail size={18} aria-hidden />
-                  </span>
-                  {contact.email}
-                </a>
-              )}
-              <SocialLinks />
-              <ResumeButton />
-            </Reveal>
+            <p className="font-semibold">Elsewhere</p>
+            <SocialLinks className="mt-2" />
           </div>
-          <Reveal delay={0.05}>
-            <ContactForm />
-          </Reveal>
-        </div>
+          <div>
+            <p className="font-semibold">Resume</p>
+            <ResumeButton variant="link" className="mt-1 inline-block" />
+          </div>
+        </aside>
       </div>
-    </section>
+    </Section>
   );
 }

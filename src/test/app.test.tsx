@@ -46,7 +46,7 @@ describe('home page', () => {
     renderAt('/');
     const group = screen.getByRole('group', { name: /filter projects/i });
     const projectsSection = document.getElementById('projects')!;
-    const countCards = () => within(projectsSection).getAllByRole('link', { name: /view details/i }).length;
+    const countCards = () => within(projectsSection).getAllByRole('link', { name: /view project details/i }).length;
     expect(countCards()).toBe(visibleProjects.length);
 
     await user.click(within(group).getByRole('button', { name: /^Personal/ }));

@@ -77,10 +77,10 @@ export const techStack: SkillGroup[] = [
 ];
 
 export const approach = [
-  { title: 'Understand the Problem', text: 'Start on the floor. Talk to the people doing the work and define what “better” actually means.' },
-  { title: 'Analyze Existing Processes', text: 'Map the current flow, the data behind it, and where time, accuracy or visibility is lost.' },
-  { title: 'Design the Solution', text: 'Shape a solution that fits real workflows, from data model to screens to reports.' },
-  { title: 'Develop the System', text: 'Build in small, working increments that users can try early and often.' },
-  { title: 'Test and Optimize', text: 'Validate with real scenarios and real users, then tune for speed and reliability.' },
-  { title: 'Deploy and Continuously Improve', text: 'Roll out carefully, support the people using it, and keep improving from feedback.' },
+  { title: 'Understand the problem', text: 'Start on the floor. Talk to the people doing the work and define what “better” actually means.' },
+  { title: 'Analyze existing processes', text: 'Map the current flow, the data behind it, and where time, accuracy or visibility is lost.' },
+  { title: 'Design the solution', text: 'Shape a solution that fits real workflows, from data model to screens to reports.' },
+  { title: 'Develop the system', text: 'Build in small, working increments that users can try early and often.' },
+  { title: 'Test and optimize', text: 'Validate with real scenarios and real users, then tune for speed and reliability.' },
+  { title: 'Deploy and keep improving', text: 'Roll out carefully, support the people using it, and keep improving from feedback.' },
 ];

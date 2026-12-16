@@ -18,6 +18,6 @@ export const navLinks = [
   { id: 'expertise', label: 'Expertise' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'approach', label: 'Approach' },
+  { id: 'approach', label: 'How I work' },
   { id: 'contact', label: 'Contact' },
 ];

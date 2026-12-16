@@ -1,17 +1,16 @@
-import { Download, FileText } from 'lucide-react';
 import { contact } from '../content/profile';
 import { asset, cn, scrollToId } from '../lib/utils';
 
 /**
- * "Download Resume" when a resume file is configured; otherwise "Request Resume",
- * which takes the visitor to the contact form (never a dead link).
+ * "Download resume" when a resume file is configured; otherwise "Request resume",
+ * which takes the visitor to the contact form with a pre-filled message (never a dead link).
  */
-export function ResumeButton({ className }: { className?: string }) {
+export function ResumeButton({ className, variant = 'secondary' }: { className?: string; variant?: 'secondary' | 'link' }) {
+  const cls = variant === 'link' ? cn('link', className) : cn('btn btn-secondary', className);
   if (contact.resume) {
     return (
-      <a href={asset(contact.resume)} download className={cn('btn btn-ghost', className)}>
-        <Download size={16} aria-hidden />
-        Download Resume
+      <a href={asset(contact.resume)} download className={cls}>
+        Download resume
       </a>
     );
   }
@@ -23,10 +22,9 @@ export function ResumeButton({ className }: { className?: string }) {
         const field = document.getElementById('contact-message') as HTMLTextAreaElement | null;
         if (field && !field.value) field.value = 'Hi Jed, could you send me a copy of your resume?';
       }}
-      className={cn('btn btn-ghost', className)}
+      className={cls}
     >
-      <FileText size={16} aria-hidden />
-      Request Resume
+      Request resume
     </a>
   );
 }

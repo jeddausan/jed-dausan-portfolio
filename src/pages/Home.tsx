@@ -11,10 +11,6 @@ const TechStack = lazy(() => import('../sections/TechStack').then((m) => ({ defa
 const Approach = lazy(() => import('../sections/Approach').then((m) => ({ default: m.Approach })));
 const Contact = lazy(() => import('../sections/Contact').then((m) => ({ default: m.Contact })));
 
-function SectionFallback() {
-  return <div className="container-x py-24" aria-hidden><div className="h-40 animate-pulse rounded-2xl bg-slate-200/50 dark:bg-white/[0.03]" /></div>;
-}
-
 export default function Home() {
   usePageMeta({ path: '/' });
   return (
@@ -23,7 +19,7 @@ export default function Home() {
       <About />
       <Expertise />
       <Projects />
-      <Suspense fallback={<SectionFallback />}>
+      <Suspense fallback={<div className="min-h-[60vh]" aria-hidden />}>
         <Experience />
         <TechStack />
         <Approach />

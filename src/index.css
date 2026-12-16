@@ -2,19 +2,31 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Design tokens
+ * Paper and label stock in light gray/white, print in deep navy,
+ * electric blue reserved for links and actions, cyan only for "in progress" state.
+ */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --color-ink-950: #05070d;
-  --color-ink-900: #070b14;
-  --color-ink-850: #0b1120;
-  --color-ink-800: #101828;
-  --color-ink-700: #1c2536;
-  --color-electric-300: #8fb2ff;
-  --color-electric-400: #5b8cff;
-  --color-electric-500: #2f6bff;
-  --color-electric-600: #1f55e6;
-  --color-glow-400: #22d3ee;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: 'Archivo Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #eef0f2;
+  --color-stock: #ffffff;
+  --color-ink: #0e1a33;
+  --color-ink-soft: #46526a;
+  --color-ink-faint: #7a8498;
+  --color-rule: #d3d8e0;
+  --color-signal: #1f45ff;
+  --color-signal-deep: #1636d6;
+  --color-flow: #00a3c4;
+
+  --color-night: #0a1428;
+  --color-night-raised: #101d36;
+  --color-night-rule: #23324f;
+  --color-night-ink: #e6ebf3;
+  --color-night-soft: #a3aec2;
+  --color-night-signal: #7c95ff;
 }
 
 @layer base {
@@ -36,60 +48,79 @@
     }
   }
   body {
-    @apply bg-[#f7f8fa] font-sans text-slate-900 antialiased dark:bg-ink-900 dark:text-slate-100;
+    @apply bg-paper font-sans text-[17px] leading-[1.6] text-ink antialiased dark:bg-night dark:text-night-ink;
     font-feature-settings: 'cv11', 'ss01';
-    text-rendering: optimizeLegibility;
   }
   ::selection {
-    @apply bg-electric-500/25;
+    @apply bg-signal text-white;
   }
   :focus-visible {
-    @apply rounded-md outline-2 outline-offset-2 outline-electric-500;
+    @apply outline-2 outline-offset-2 outline-signal dark:outline-night-signal;
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
   }
 }
 
 @layer components {
-  .container-x {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  .wrap {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
   }
-  .section {
-    @apply relative py-20 sm:py-28;
-  }
-  .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-electric-600 uppercase dark:text-electric-400;
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 72%;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
   }
   .h2 {
-    @apply mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl;
+    font-family: var(--font-display);
+    font-stretch: 78%;
+    font-weight: 750;
+    @apply text-[2.25rem] leading-[1.02] tracking-[-0.005em] sm:text-[3rem];
   }
-  .lead {
-    @apply mt-4 max-w-2xl text-base leading-relaxed text-pretty text-slate-600 sm:text-lg dark:text-slate-400;
+  .h3 {
+    font-family: var(--font-display);
+    font-stretch: 88%;
+    font-weight: 700;
+    @apply text-[1.3rem] leading-tight;
   }
-  .card {
-    @apply rounded-2xl border border-slate-200/80 bg-white/70 shadow-[0_1px_2px_rgba(16,24,40,0.04)] backdrop-blur-sm dark:border-white/[0.08] dark:bg-white/[0.03] dark:shadow-none;
+  .muted {
+    @apply text-ink-soft dark:text-night-soft;
   }
-  .chip {
-    @apply inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300;
+  .rule {
+    @apply border-rule dark:border-night-rule;
+  }
+  .link {
+    @apply font-medium text-signal underline decoration-signal/40 hover:decoration-signal dark:text-night-signal dark:decoration-night-signal/40;
   }
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition duration-200 select-none disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] px-5 text-[15px] font-semibold transition-colors duration-150 select-none disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply bg-electric-500 text-white shadow-[0_8px_30px_-8px_rgba(47,107,255,0.65)] hover:bg-electric-600 active:scale-[0.98];
+    @apply bg-signal text-white hover:bg-signal-deep dark:bg-night-signal dark:text-night dark:hover:bg-white;
   }
-  .btn-ghost {
-    @apply border border-slate-300 bg-white/60 text-slate-900 hover:border-slate-400 hover:bg-white dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:border-white/30 dark:hover:bg-white/[0.08];
+  .btn-secondary {
+    @apply border border-ink/25 text-ink hover:border-ink dark:border-night-ink/25 dark:text-night-ink dark:hover:border-night-ink;
   }
-  .placeholder-tag {
-    @apply inline-flex items-center gap-1 rounded-full border border-dashed border-amber-500/60 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-amber-700 uppercase dark:text-amber-300;
+  .tag {
+    @apply inline-flex items-center rounded-[3px] bg-ink/[0.06] px-2 py-0.5 text-[13px] font-medium text-ink-soft dark:bg-white/[0.07] dark:text-night-soft;
   }
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, rgb(100 116 139 / 0.12) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(100 116 139 / 0.12) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+  .todo {
+    @apply inline-flex items-center rounded-[3px] border border-dashed border-ink-faint px-1.5 py-px text-[12px] font-medium text-ink-soft dark:border-night-soft/60 dark:text-night-soft;
   }
-  .text-gradient {
-    @apply bg-gradient-to-r from-electric-500 via-electric-400 to-glow-400 bg-clip-text text-transparent;
+}
+
+/* The one orchestrated motion on the page: the hero label feeds out of a printer slot. */
+@keyframes label-feed {
+  from {
+    transform: translateY(-104%);
   }
+  to {
+    transform: translateY(0);
+  }
+}
+.label-feed {
+  animation: label-feed 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.25s both;
 }

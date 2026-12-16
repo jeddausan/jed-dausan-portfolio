@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -16,7 +15,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       aria-pressed={isDark}
-      className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white/70 text-slate-700 transition hover:text-slate-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white"
+      className="grid h-10 w-10 place-items-center rounded-[4px] text-ink-soft transition-colors hover:bg-ink/[0.06] hover:text-ink dark:text-night-soft dark:hover:bg-white/[0.06] dark:hover:text-night-ink"
     >
       {isDark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
     </button>
@@ -26,32 +25,36 @@ export function ThemeToggle() {
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string>('');
+  const [active, setActive] = useState('');
   const location = useLocation();
   const navigate = useNavigate();
   const onHome = location.pathname === '/';
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Scroll-spy for the active nav item on the home page.
+  // Highlight the section in view. "home" and "stack" are observed so the highlight clears or follows correctly.
   useEffect(() => {
     if (!onHome) return;
-    // "home" and "stack" are observed too, so the highlight clears/updates between nav sections.
     const ids = ['home', 'stack', ...navLinks.map((l) => l.id)];
-    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id === 'stack' ? 'experience' : e.target.id));
-      },
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id === 'stack' ? 'experience' : e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
+    const t = window.setTimeout(() => {
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+    }, 300);
+    return () => {
+      window.clearTimeout(t);
+      io.disconnect();
+    };
   }, [onHome]);
 
   useEffect(() => {
@@ -67,39 +70,34 @@ export function Navbar() {
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
-    if (onHome && scrollToId(id)) {
-      history.replaceState(null, '', `#${id}`);
-    } else {
-      navigate(`/#${id}`);
-    }
+    if (onHome && scrollToId(id)) history.replaceState(null, '', `#${id}`);
+    else navigate(`/#${id}`);
   };
 
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+        'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200',
         open
-          ? 'border-b border-slate-200/70 bg-[#f7f8fa] dark:border-white/[0.06] dark:bg-ink-900'
+          ? 'rule bg-paper dark:bg-night'
           : scrolled
-            ? 'border-b border-slate-200/70 bg-[#f7f8fa]/80 backdrop-blur-xl dark:border-white/[0.06] dark:bg-ink-900/75'
-            : 'border-b border-transparent',
+            ? 'rule bg-paper/92 backdrop-blur-md dark:bg-night/92'
+            : 'border-transparent',
       )}
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-electric-500 focus:px-3 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-[4px] focus:bg-signal focus:px-3 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
-      <nav className="container-x flex h-16 items-center justify-between" aria-label="Primary">
-        <Link to="/" className="group flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-electric-500 to-glow-400 text-[13px] font-bold text-white shadow-[0_6px_20px_-6px_rgba(47,107,255,0.8)]">
-            {profile.initials}
-          </span>
-          <span className="text-[15px] font-semibold tracking-tight">{profile.name}</span>
+      <nav className="wrap flex h-16 items-center justify-between" aria-label="Primary">
+        <Link to="/" onClick={() => setOpen(false)} className="display text-[1.45rem] leading-none">
+          {profile.name}
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="flex items-center gap-1 md:gap-7">
+          <div className="hidden items-center gap-7 md:flex">
           {navLinks.map((l) => (
             <a
               key={l.id}
@@ -107,63 +105,43 @@ export function Navbar() {
               onClick={go(l.id)}
               aria-current={active === l.id ? 'true' : undefined}
               className={cn(
-                'rounded-full px-3.5 py-2 text-sm font-medium transition',
+                'border-b-2 py-1 text-[15px] font-medium transition-colors',
                 active === l.id
-                  ? 'text-slate-950 dark:text-white'
-                  : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white',
+                  ? 'border-signal text-ink dark:border-night-signal dark:text-night-ink'
+                  : 'border-transparent text-ink-soft hover:text-ink dark:text-night-soft dark:hover:text-night-ink',
               )}
             >
               {l.label}
             </a>
           ))}
-        </div>
-
-        <div className="flex items-center gap-2">
+          </div>
           <ThemeToggle />
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white/70 md:hidden dark:border-white/10 dark:bg-white/[0.04]"
+            className="grid h-10 w-10 place-items-center rounded-[4px] md:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
+            {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
           </button>
         </div>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'calc(100dvh - 4rem)' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden md:hidden"
-          >
-            <ul className="container-x flex flex-col gap-1 pt-4 pb-10">
-              {navLinks.map((l, i) => (
-                <motion.li
-                  key={l.id}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.04 * i + 0.05 }}
-                >
-                  <a
-                    href={`${import.meta.env.BASE_URL}#${l.id}`}
-                    onClick={go(l.id)}
-                    className="block rounded-xl px-3 py-3.5 text-2xl font-semibold tracking-tight text-slate-900 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.05]"
-                  >
-                    {l.label}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] overflow-y-auto md:hidden">
+          <ul className="wrap pt-2 pb-10">
+            {navLinks.map((l) => (
+              <li key={l.id} className="rule border-b">
+                <a href={`${import.meta.env.BASE_URL}#${l.id}`} onClick={go(l.id)} className="display block py-4 text-[2rem] leading-none">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </header>
   );
 }
