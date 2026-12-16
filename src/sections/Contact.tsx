@@ -229,8 +229,8 @@ export function Contact() {
         <Panel image="images/art/contact.webp" className="min-h-[22rem] sm:min-h-[26rem]">
           <div className="inner grid min-h-[inherit] items-end gap-6 py-10 sm:py-12 md:grid-cols-[1.4fr_1fr]">
             <div>
-              <p className="text-[15px] font-semibold text-accent-soft">Get in touch</p>
-              <p aria-hidden className="mt-2 text-[3.4rem] leading-none font-semibold tracking-[-0.04em] sm:text-[6rem]">
+              <p className="text-[15px] font-semibold text-white/85">Get in touch</p>
+              <p aria-hidden className="mt-2 text-[3.4rem] leading-none font-bold tracking-[-0.045em] sm:text-[6rem]">
                 Contact
               </p>
             </div>

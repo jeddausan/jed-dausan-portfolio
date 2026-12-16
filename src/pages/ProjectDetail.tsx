@@ -34,7 +34,7 @@ export default function ProjectDetail() {
             <PanelNav />
             <div className="mt-auto grid gap-6 pb-10 sm:pb-12 md:grid-cols-[1.4fr_1fr] md:items-end">
               <div>
-                <p className="flex flex-wrap gap-x-4 text-[14px] font-semibold text-accent-soft">
+                <p className="flex flex-wrap gap-x-4 text-[14px] font-semibold text-white/85">
                   <span>{project.category} project</span>
                   <StatusMark status={project.status} className="font-medium text-white/80" />
                 </p>

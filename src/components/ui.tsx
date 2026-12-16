@@ -104,7 +104,7 @@ export function Panel({ image, children, className }: { image: string; children:
         decoding="async"
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/55 via-black/20 to-transparent" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/25 via-black/5 to-transparent" />
       {children}
     </div>
   );

@@ -35,7 +35,8 @@ describe('content', () => {
 describe('home page', () => {
   it('renders the hero and primary actions', () => {
     renderAt('/');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Building Better Systems Through');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('IT Systems');
+    expect(screen.getByText(/Building Better Systems Through/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /view my projects/i })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /get in touch/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole('link', { name: /(download|request) resume/i }).length).toBeGreaterThan(0);

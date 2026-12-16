@@ -25,9 +25,9 @@
   --color-dfaint: #6b7280;
   --color-dline: #242833;
 
-  --color-accent: #2f6bff;
-  --color-accent-strong: #1f55e6;
-  --color-accent-soft: #6f9bff;
+  --color-accent: #ff5c1a;
+  --color-accent-strong: #e64a0c;
+  --color-accent-soft: #ff8a4d;
 }
 
 @layer base {

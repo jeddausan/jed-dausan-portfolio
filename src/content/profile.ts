@@ -7,6 +7,8 @@
  */
 export const profile = {
   name: 'Jed Dausan',
+  fullName: 'John Edward Dausan',
+  nickname: 'Jed',
   initials: 'JD',
   title: 'Warehouse Operations & IT Systems Specialist',
   subtitle: 'Software Developer · Digital Innovator',
@@ -15,7 +17,7 @@ export const profile = {
   tagline: 'Turning Operational Challenges Into Intelligent Digital Solutions.',
 
   hero: {
-    greeting: 'Hi, I’m Jed Dausan.',
+    greeting: 'Hey, I’m Jed',
     headline: 'Building Better Systems Through Technology, Operations & Innovation.',
     description:
       'I combine operational experience and software development to create solutions that simplify processes, improve efficiency, and turn ideas into working digital products.',
@@ -34,7 +36,7 @@ export const profile = {
   photo: null as string | null,
 
   bio: [
-    'I am a multidisciplinary professional with experience in warehouse operations, inventory management, manufacturing processes, IT systems development, and business process automation.',
+    'I’m John Edward “Jed” Dausan, a multidisciplinary professional with experience in warehouse operations, inventory management, manufacturing processes, IT systems development, and business process automation.',
     'My experience combines hands-on operational management with software development, allowing me to understand business challenges from both the operational and technical perspectives.',
     'I develop systems and digital solutions that improve efficiency, streamline workflows, enhance data accuracy, and support better business decisions.',
     'I am continuously exploring modern technologies, AI-assisted development, and innovative digital products.',

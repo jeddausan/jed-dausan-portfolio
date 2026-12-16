@@ -10,7 +10,7 @@ export const site = {
   formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) || null,
   defaultTitle: 'Jed Dausan — Warehouse Operations & IT Systems Specialist | Software Developer',
   defaultDescription:
-    'Jed Dausan combines warehouse and inventory operations with software development — building ERP, manufacturing and process-automation systems that turn operational challenges into practical digital solutions.',
+    'John Edward “Jed” Dausan combines warehouse and inventory operations with software development — building ERP, manufacturing and process-automation systems that turn operational challenges into practical digital solutions.',
 };
 
 export const navLinks = [
